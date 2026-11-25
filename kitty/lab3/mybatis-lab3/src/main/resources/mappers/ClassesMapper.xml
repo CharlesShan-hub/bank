@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- lab4：班级表，一对多关联学生 -->
+<mapper namespace="com.example.mybatis.dao.ClassesDao">
+
+    <!-- 自定义结果集：班级字段 + 内嵌学生 collection -->
+    <resultMap id="ClassesWithStudentsMap" type="com.example.mybatis.entity.Classes">
+        <id property="id" column="cl_id"/>
+        <result property="name" column="cl_name"/>
+        <result property="grade" column="cl_grade"/>
+        <collection property="students" ofType="com.example.mybatis.entity.Student">
+            <id property="id" column="s_id"/>
+            <result property="name" column="s_name"/>
+            <result property="age" column="s_age"/>
+            <result property="classesId" column="s_classes_id"/>
+        </collection>
+    </resultMap>
+
+    <select id="getClassesWithStudents" resultMap="ClassesWithStudentsMap">
+        select c.id          as cl_id,
+               c.name        as cl_name,
+               c.grade       as cl_grade,
+               s.id          as s_id,
+               s.name        as s_name,
+               s.age         as s_age,
+               s.classes_id  as s_classes_id
+        from classes c
+        left join student s on s.classes_id = c.id
+        order by c.id, s.id
+    </select>
+</mapper>

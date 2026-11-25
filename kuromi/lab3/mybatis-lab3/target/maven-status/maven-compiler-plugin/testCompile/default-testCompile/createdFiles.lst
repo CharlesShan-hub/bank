@@ -1,0 +1,4 @@
+com\demo\mybatis\dao\AccountDaoTest.class
+com\demo\mybatis\dao\OneToOneQueryTest.class
+com\demo\mybatis\dao\UserDaoTest.class
+com\demo\mybatis\dao\OneToManyQueryTest.class

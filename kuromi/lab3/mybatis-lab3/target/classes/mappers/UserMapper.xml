@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- UserMapper：lab1 单表 CRUD + lab3 一对一关联映射 -->
+<mapper namespace="com.demo.mybatis.dao.UserDao">
+
+    <!-- 根据 id 查询用户 -->
+    <select id="getUserById" parameterType="int" resultType="com.demo.mybatis.entity.User">
+        select id, username, password, role
+        from user
+        where id = #{id}
+    </select>
+
+    <!-- 根据 id 删除用户 -->
+    <delete id="deleteById" parameterType="int">
+        delete from user
+        where id = #{id}
+    </delete>
+
+    <!-- 插入用户并回填自增主键 -->
+    <insert id="insertUser" parameterType="com.demo.mybatis.entity.User"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into user (username, password, role)
+        values (#{username}, #{password}, #{role})
+    </insert>
+
+    <!-- 根据 id 更新用户资料 -->
+    <update id="updateUserById" parameterType="com.demo.mybatis.entity.User">
+        update user
+        set username = #{username},
+            password = #{password},
+            role     = #{role}
+        where id = #{id}
+    </update>
+
+    <!-- lab3：自定义 resultMap —— user 主体字段 + association 封装身份卡 -->
+    <resultMap id="userCardResultMap" type="com.demo.mybatis.entity.User">
+        <id property="id" column="uid"/>
+        <result property="username" column="uname"/>
+        <result property="password" column="upwd"/>
+        <result property="role" column="urole"/>
+        <association property="userCard" javaType="com.demo.mybatis.entity.UserCard">
+            <id property="id" column="cid"/>
+            <result property="userId" column="cuid"/>
+            <result property="realName" column="cname"/>
+            <result property="idCardNo" column="cno"/>
+        </association>
+    </resultMap>
+
+    <!-- lab3：user 表左连 user_card 表的一对一查询 -->
+    <select id="listUsersWithCard" resultMap="userCardResultMap">
+        select u.id          as uid,
+               u.username    as uname,
+               u.password    as upwd,
+               u.role        as urole,
+               uc.id         as cid,
+               uc.user_id    as cuid,
+               uc.real_name  as cname,
+               uc.id_card_no as cno
+        from user u
+                 left join user_card uc on uc.user_id = u.id
+        order by u.id
+    </select>
+</mapper>

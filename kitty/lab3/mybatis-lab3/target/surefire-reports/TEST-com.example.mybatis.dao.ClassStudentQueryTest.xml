@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.example.mybatis.dao.ClassStudentQueryTest" time="0.003" tests="2" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="D:\project\work\bank\kitty\lab3\mybatis-lab3\target\test-classes;D:\project\work\bank\kitty\lab3\mybatis-lab3\target\classes;C:\Users\17428\.m2\repository\org\mybatis\mybatis\3.5.16\mybatis-3.5.16.jar;C:\Users\17428\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar;C:\Users\17428\.m2\repository\com\google\protobuf\protobuf-java\3.25.1\protobuf-java-3.25.1.jar;C:\Users\17428\.m2\repository\org\projectlombok\lombok\1.18.36\lombok-1.18.36.jar;C:\Users\17428\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\17428\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;"/>
+    <property name="java.vm.vendor" value="Amazon.com Inc."/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://aws.amazon.com/corretto/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="user.country.format" value="CN"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="D:\scoop\apps\corretto17-jdk\current\bin"/>
+    <property name="sun.java.command" value="C:\Users\17428\AppData\Local\Temp\surefire2859794188167842421\surefirebooter-20261125131446771_3.jar C:\Users\17428\AppData\Local\Temp\surefire2859794188167842421 2026-11-25T13-14-45_493-jvmRun1 surefire-20261125131446771_1tmp surefire_0-20261125131446771_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\project\work\bank\kitty\lab3\mybatis-lab3\target\test-classes;D:\project\work\bank\kitty\lab3\mybatis-lab3\target\classes;C:\Users\17428\.m2\repository\org\mybatis\mybatis\3.5.16\mybatis-3.5.16.jar;C:\Users\17428\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar;C:\Users\17428\.m2\repository\com\google\protobuf\protobuf-java\3.25.1\protobuf-java-3.25.1.jar;C:\Users\17428\.m2\repository\org\projectlombok\lombok\1.18.36\lombok-1.18.36.jar;C:\Users\17428\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\17428\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\17428"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-08-18"/>
+    <property name="java.home" value="D:\scoop\apps\corretto17-jdk\current"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\project\work\bank\kitty\lab3\mybatis-lab3"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\17428\AppData\Local\Temp\surefire2859794188167842421\surefirebooter-20261125131446771_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.20.1+10-LTS"/>
+    <property name="user.name" value="17428"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Corretto-17.0.20.10.1"/>
+    <property name="localRepository" value="C:\Users\17428\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/corretto/corretto-17/issues/"/>
+    <property name="java.io.tmpdir" value="C:\Users\17428\AppData\Local\Temp\"/>
+    <property name="java.version" value="17.0.20.1"/>
+    <property name="user.dir" value="D:\project\work\bank\kitty\lab3\mybatis-lab3"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="user.language.format" value="zh"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="D:\scoop\apps\corretto17-jdk\current\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;d:\program\trae\resources\app\modules\ai-agent\bin;\\?\C:\Users\17428\.trae\plugins\trae-remote-official\lark\1.0.5\bin;D:\scoop\apps\corretto17-jdk\current\bin;C:\Users\17428\.trae\tools\maven\latest\bin;C:\Users\17428\.trae\tools\gradle\latest\bin;D:\scoop\apps\pwsh\current;d:\program\trae\resources\app\modules\ai-agent\bin;D:\scoop\apps\openssh\current;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;D:\program\svn\bin;D:\program\svnserver\app\bin;D:\scoop\apps\nvm\current;D:\scoop\persist\nvm\nodejs\nodejs;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Docker\Docker\resources\bin;D:\scoop\apps\corretto17-jdk\current\bin;D:\scoop\apps\corretto21-jdk\current\bin;D:\scoop\apps\python\current\Scripts;D:\scoop\apps\python\current;D:\scoop\apps\rustup\current\.cargo\bin;C:\Users\17428\.cargo\bin;D:\scoop\apps\flutter\current\bin;D:\scoop\apps\dart\current\bin;D:\scoop\apps\nvm\current;D:\scoop\apps\nvm\current\nodejs\nodejs;D:\scoop\apps\corretto8-jdk\current\bin;D:\scoop\apps\maven\current\bin;D:\scoop\apps\mingw\current\bin;D:\scoop\apps\git\current\cmd;D:\scoop\shims;C:\Users\17428\scoop\apps\dart\current\bin;C:\Users\17428\scoop\apps\nvm\current;C:\Users\17428\scoop\apps\nvm\current\nodejs\nodejs;C:\Users\17428\scoop\apps\mingw\current\bin;C:\Users\17428\scoop\apps\corretto8-jdk\current\bin;C:\Users\17428\scoop\apps\corretto21-jdk\current\bin;C:\Users\17428\scoop\apps\maven\current\bin;C:\Users\17428\scoop\apps\git\current\cmd;C:\Users\17428\scoop\shims;C:\Users\17428\.pixi\bin;C:\Program Files\CMake\bin;D:\\envs\\.jdks\\corretto-1.8.0_482\\bin;C:\\Users\\17428\\.trae\\tools\\maven\\latest\\bin;C:\\Users\\17428\\.trae\\tools\\gradle\\latest\\bin;D:\envs\.jdks\corretto-1.8.0_482\bin;C:\Users\17428\.trae\tools\maven\latest\bin;C:\Users\17428\.trae\tools\gradle\latest\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;D:\program\svn\bin;D:\program\svnserver\app\bin;D:\program\nvm;D:\program\nodejs;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;d:\program\traecn\bin;C:\Users\17428\.local\bin;C:\Users\17428\.local\bin;C:\Users\17428\AppData\Local\Microsoft\WindowsApps;C:\Users\17428\AppData\Local\GitHubDesktop\bin;D:\program\idea\bin;D:\envs\.jdks\corretto-1.8.0_482\bin;C:\Users\17428\.m2\wrapper\dists\apache-maven-3.9.11\03d7e36a140982eea48e22c1dcac01d8862b2550b2939e09a0809bbc5182a5bc\bin;D:\program\ideac\bin;D:\program\nvm;D:\program\nodejs;D:\envs\gradle\bin;D:\program\asn1c;D:\program\7z;D:\program\codebuddy\bin;c:\Users\17428\.trae\extensions\vscjava.vscode-java-debug-0.59.0-universal\bundled\scripts\noConfigScripts;D:\project\work\standard\dlt2811bean\cms\jcms\scripts;C:\Users\17428\AppData\Local\Programs\just;C:\Users\17428\.cargo\bin;C:\Users\17428\.docker;c:\Users\17428\.trae\extensions\vscjava.vscode-java-debug-0.60.0-universal\bundled\scripts\noConfigScripts;c:\Users\17428\.trae\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\scripts\noConfigScripts;d:\program\trae\resources\app\node_modules\@vscode\ripgrep\bin;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Amazon.com Inc."/>
+    <property name="java.vm.version" value="17.0.20.1+10-LTS"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="testGetStudentWithClass" classname="com.example.mybatis.dao.ClassStudentQueryTest" time="0.001">
+    <system-out><![CDATA[Opening JDBC Connection
+Checked out connection 335580595 from pool.
+Setting autocommit to false on JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@14008db3]
+==>  Preparing: select s.id as s_id, s.name as s_name, s.age as s_age, s.classes_id as s_classes_id, c.id as cl_id, c.name as cl_name, c.grade as cl_grade from student s left join classes c on s.classes_id = c.id order by s.id
+==> Parameters: 
+<==    Columns: s_id, s_name, s_age, s_classes_id, cl_id, cl_name, cl_grade
+<==        Row: 1, 李明轩, 20, 1, 1, 软件工程2201班, 2022级
+<==        Row: 2, 王思彤, 19, 1, 1, 软件工程2201班, 2022级
+<==        Row: 3, 陈嘉豪, 21, 1, 1, 软件工程2201班, 2022级
+<==        Row: 4, 黄雨欣, 19, 2, 2, 大数据2202班, 2022级
+<==        Row: 5, 周子墨, 20, 2, 2, 大数据2202班, 2022级
+<==      Total: 5
+===== 学生与班级（多对一）=====
+李明轩 -> 软件工程2201班（2022级）
+王思彤 -> 软件工程2201班（2022级）
+陈嘉豪 -> 软件工程2201班（2022级）
+黄雨欣 -> 大数据2202班（2022级）
+周子墨 -> 大数据2202班（2022级）
+Resetting autocommit to true on JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@14008db3]
+Closing JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@14008db3]
+Returned connection 335580595 to pool.
+]]></system-out>
+  </testcase>
+  <testcase name="testGetClassesWithStudents" classname="com.example.mybatis.dao.ClassStudentQueryTest" time="0.002">
+    <system-out><![CDATA[Opening JDBC Connection
+Checked out connection 335580595 from pool.
+Setting autocommit to false on JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@14008db3]
+==>  Preparing: select c.id as cl_id, c.name as cl_name, c.grade as cl_grade, s.id as s_id, s.name as s_name, s.age as s_age, s.classes_id as s_classes_id from classes c left join student s on s.classes_id = c.id order by c.id, s.id
+==> Parameters: 
+<==    Columns: cl_id, cl_name, cl_grade, s_id, s_name, s_age, s_classes_id
+<==        Row: 1, 软件工程2201班, 2022级, 1, 李明轩, 20, 1
+<==        Row: 1, 软件工程2201班, 2022级, 2, 王思彤, 19, 1
+<==        Row: 1, 软件工程2201班, 2022级, 3, 陈嘉豪, 21, 1
+<==        Row: 2, 大数据2202班, 2022级, 4, 黄雨欣, 19, 2
+<==        Row: 2, 大数据2202班, 2022级, 5, 周子墨, 20, 2
+<==      Total: 5
+===== 班级与学生（一对多）=====
+软件工程2201班（2022级）共 3 名学生：
+    - 李明轩
+    - 王思彤
+    - 陈嘉豪
+大数据2202班（2022级）共 2 名学生：
+    - 黄雨欣
+    - 周子墨
+Resetting autocommit to true on JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@14008db3]
+Closing JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@14008db3]
+Returned connection 335580595 to pool.
+]]></system-out>
+  </testcase>
+</testsuite>

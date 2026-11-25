@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- lab2：AccountDao 采用注解方式，SQL 写在接口方法上，本文件只负责注册 namespace -->
+<mapper namespace="com.example.mybatis.dao.AccountDao">
+</mapper>
