@@ -1,5 +1,4 @@
 package com.example.mybatis.entity;
-
 import lombok.Data;
 
 /**
