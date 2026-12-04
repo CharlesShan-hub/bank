@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 要求2(3)(4)：注解方式的 SQL 已写在接口注解上，
+     AccountMapper.xml 只需通过 namespace 指向 AccountDao 接口即可 -->
+<mapper namespace="com.bank.dao.AccountDao">
+</mapper>

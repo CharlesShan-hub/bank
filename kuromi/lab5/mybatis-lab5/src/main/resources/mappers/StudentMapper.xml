@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- StudentMapper：多对多（学生 -> 教师）关联映射，collection 内嵌教师集合 -->
+<mapper namespace="com.demo.mybatis.dao.StudentDao">
+
+    <resultMap id="studentTeacherMap" type="com.demo.mybatis.entity.Student">
+        <id property="id" column="sid"/>
+        <result property="name" column="sname"/>
+        <result property="age" column="sage"/>
+        <result property="classesId" column="scid"/>
+        <collection property="teachers" ofType="com.demo.mybatis.entity.Teacher">
+            <id property="id" column="tid"/>
+            <result property="name" column="tname"/>
+            <result property="title" column="ttitle"/>
+            <result property="subject" column="tsubject"/>
+        </collection>
+    </resultMap>
+
+    <select id="listStudentsWithTeachers" resultMap="studentTeacherMap">
+        select s.id         as sid,
+               s.name       as sname,
+               s.age        as sage,
+               s.classes_id as scid,
+               t.id         as tid,
+               t.name       as tname,
+               t.title      as ttitle,
+               t.subject    as tsubject
+        from student s
+                 left join student_teacher st on st.student_id = s.id
+                 left join teacher t on t.id = st.teacher_id
+        order by s.id, t.id
+    </select>
+</mapper>

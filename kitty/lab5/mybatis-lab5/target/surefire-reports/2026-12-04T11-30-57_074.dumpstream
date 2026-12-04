@@ -1,0 +1,5 @@
+# Created at 2026-12-04T11:30:57.379
+Boot Manifest-JAR contains absolute paths in classpath 'D:\project\work\bank\kitty\lab5\mybatis-lab5\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+
