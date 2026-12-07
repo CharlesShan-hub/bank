@@ -1,0 +1,5 @@
+com\example\mybatis\dao\StudentDao.class
+com\example\mybatis\entity\Student.class
+com\example\mybatis\entity\Teacher.class
+com\example\mybatis\dao\TeacherDao.class
+com\example\mybatis\utils\MyBatisUtils.class
