@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- UserDao 接口对应的 SQL 映射文件（组员1：登录 & 权限模块） -->
+<mapper namespace="com.lab.dao.UserDao">
+
+    <!-- 根据用户名查询（登录校验、注册查重） -->
+    <select id="selectByUsername" resultType="com.lab.entity.User">
+        select * from `user` where username = #{username}
+    </select>
+
+    <!-- 注册新用户，默认角色 student -->
+    <insert id="insert" parameterType="com.lab.entity.User"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into `user` (username, password, real_name, role, club_id)
+        values (#{username}, #{password}, #{realName}, 'student', #{clubId})
+    </insert>
+
+    <!-- 删除社团前先清空成员的 club_id，避免外键约束冲突 -->
+    <update id="clearClubByClubIds">
+        update `user` set club_id = null
+        where club_id in
+        <foreach collection="clubIds" item="clubId" open="(" separator="," close=")">
+            #{clubId}
+        </foreach>
+    </update>
+</mapper>

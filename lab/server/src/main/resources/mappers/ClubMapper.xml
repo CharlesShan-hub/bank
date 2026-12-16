@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- ClubDao 接口对应的 SQL 映射文件（组员2：社团信息管理模块） -->
+<mapper namespace="com.lab.dao.ClubDao">
+
+    <!-- 一对多映射：Club 主体 + collection 嵌套全部成员 User -->
+    <resultMap id="ClubWithMembers" type="com.lab.entity.Club">
+        <id property="id" column="c_id"/>
+        <result property="name" column="c_name"/>
+        <result property="intro" column="c_intro"/>
+        <result property="createTime" column="c_create_time"/>
+        <collection property="members" ofType="com.lab.entity.User">
+            <id property="id" column="u_id"/>
+            <result property="username" column="u_username"/>
+            <result property="realName" column="u_real_name"/>
+            <result property="role" column="u_role"/>
+        </collection>
+    </resultMap>
+
+    <!-- 一对多查询：左连接 user 表，一个社团带出全部成员 -->
+    <select id="selectByIdWithMembers" resultMap="ClubWithMembers">
+        select c.id       as c_id,
+               c.name     as c_name,
+               c.intro    as c_intro,
+               c.create_time as c_create_time,
+               u.id       as u_id,
+               u.username as u_username,
+               u.real_name as u_real_name,
+               u.role     as u_role
+        from club c
+        left join `user` u on u.club_id = c.id
+        where c.id = #{id}
+    </select>
+
+    <!-- 条件分页查询：名称模糊 + LIMIT，动态 SQL -->
+    <select id="selectPage" resultType="com.lab.entity.Club">
+        select * from club
+        <where>
+            <if test="name != null and name != ''">
+                name like concat('%', #{name}, '%')
+            </if>
+        </where>
+        order by id
+        limit #{offset}, #{size}
+    </select>
+
+    <!-- 条件查询总条数（分页组件显示总数用） -->
+    <select id="selectCount" resultType="int">
+        select count(*) from club
+        <where>
+            <if test="name != null and name != ''">
+                name like concat('%', #{name}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 查询全部社团（前端下拉框） -->
+    <select id="selectAll" resultType="com.lab.entity.Club">
+        select * from club order by id
+    </select>
+
+    <!-- 新增社团 -->
+    <insert id="insert" parameterType="com.lab.entity.Club"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into club (name, intro)
+        values (#{name}, #{intro})
+    </insert>
+
+    <!-- 修改社团 -->
+    <update id="update" parameterType="com.lab.entity.Club">
+        update club set name = #{name}, intro = #{intro}
+        where id = #{id}
+    </update>
+
+    <!-- 批量删除社团：foreach 动态拼接 in 条件 -->
+    <delete id="deleteByIds">
+        delete from club where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

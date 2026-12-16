@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- SignDao 接口对应的 SQL 映射文件（组员4：活动报名模块，多对多） -->
+<mapper namespace="com.lab.dao.SignDao">
+
+    <!-- 新增报名记录 -->
+    <insert id="insert" parameterType="com.lab.entity.Sign"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into sign (user_id, activity_id)
+        values (#{userId}, #{activityId})
+    </insert>
+
+    <!-- 取消报名：删除中间表一条记录 -->
+    <delete id="deleteByUserAndActivity">
+        delete from sign
+        where user_id = #{userId} and activity_id = #{activityId}
+    </delete>
+
+    <!-- 多对多查询一：活动 -> 报名该活动的全部用户（中间表桥接） -->
+    <select id="selectUsersByActivityId" resultType="com.lab.entity.User">
+        select u.*
+        from sign s
+        left join `user` u on s.user_id = u.id
+        where s.activity_id = #{activityId}
+        order by s.sign_time
+    </select>
+
+    <!-- 多对多查询二：用户 -> 报名的全部活动（联查社团名称） -->
+    <select id="selectActivitiesByUserId" resultType="com.lab.entity.Activity">
+        select a.*, c.name as club_name
+        from sign s
+        left join activity a on s.activity_id = a.id
+        left join club c on a.club_id = c.id
+        where s.user_id = #{userId}
+        order by s.sign_time desc
+    </select>
+
+    <!-- 查重：防止重复报名 -->
+    <select id="selectExists" resultType="int">
+        select count(*) from sign
+        where user_id = #{userId} and activity_id = #{activityId}
+    </select>
+
+    <!-- 删除社团时清理其全部活动的报名记录：子查询先按社团找到活动 id -->
+    <delete id="deleteByClubIds">
+        delete from sign
+        where activity_id in (
+            select id from activity where club_id in
+            <foreach collection="clubIds" item="clubId" open="(" separator="," close=")">
+                #{clubId}
+            </foreach>
+        )
+    </delete>
+</mapper>

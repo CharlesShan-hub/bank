@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- ActivityDao 接口对应的 SQL 映射文件（组员3：社团活动发布模块） -->
+<mapper namespace="com.lab.dao.ActivityDao">
+
+    <!-- 条件分页查询：标题模糊 + 按社团筛选 + 联查社团名称，动态 SQL -->
+    <select id="selectPage" resultType="com.lab.entity.Activity">
+        select a.*, c.name as club_name
+        from activity a
+        left join club c on a.club_id = c.id
+        <where>
+            <if test="clubId != null">
+                a.club_id = #{clubId}
+            </if>
+            <if test="title != null and title != ''">
+                and a.title like concat('%', #{title}, '%')
+            </if>
+        </where>
+        order by a.id desc
+        limit #{offset}, #{size}
+    </select>
+
+    <!-- 条件查询总条数（与 selectPage 同条件） -->
+    <select id="selectCount" resultType="int">
+        select count(*)
+        from activity a
+        <where>
+            <if test="clubId != null">
+                a.club_id = #{clubId}
+            </if>
+            <if test="title != null and title != ''">
+                and a.title like concat('%', #{title}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 按社团查询全部上架活动（学生端活动列表） -->
+    <select id="selectByClub" resultType="com.lab.entity.Activity">
+        select a.*, c.name as club_name
+        from activity a
+        left join club c on a.club_id = c.id
+        where a.club_id = #{clubId} and a.status = 1
+        order by a.activity_time
+    </select>
+
+    <!-- 根据 id 查询单个活动 -->
+    <select id="selectById" resultType="com.lab.entity.Activity">
+        select a.*, c.name as club_name
+        from activity a
+        left join club c on a.club_id = c.id
+        where a.id = #{id}
+    </select>
+
+    <!-- 发布活动 -->
+    <insert id="insert" parameterType="com.lab.entity.Activity"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into activity (club_id, title, content, activity_time, location, status)
+        values (#{clubId}, #{title}, #{content}, #{activityTime}, #{location}, 1)
+    </insert>
+
+    <!-- 修改活动 -->
+    <update id="update" parameterType="com.lab.entity.Activity">
+        update activity
+        set title = #{title}, content = #{content},
+            activity_time = #{activityTime}, location = #{location}
+        where id = #{id}
+    </update>
+
+    <!-- 上架 / 下架 -->
+    <update id="updateStatus">
+        update activity set status = #{status} where id = #{id}
+    </update>
+
+    <!-- 删除社团时清理其全部活动 -->
+    <delete id="deleteByClubIds">
+        delete from activity where club_id in
+        <foreach collection="clubIds" item="clubId" open="(" separator="," close=")">
+            #{clubId}
+        </foreach>
+    </delete>
+</mapper>
