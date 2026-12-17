@@ -75,18 +75,23 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import request from '../api/request'
 
+// 登录信息：存在浏览器 localStorage 里，用来判断身份
 const user = JSON.parse(localStorage.getItem('user') || 'null')
+// 是否管理员：决定页面显示管理员按钮还是学生视图
 const isAdmin = computed(() => user && user.role === 'admin')
 
+// 查询条件：社团名称 + 当前页码 + 每页条数
 const query = reactive({ name: '', pageNum: 1, pageSize: 8 })
-const list = ref([])
-const total = ref(0)
-const tableRef = ref()
-const selected = ref([])
+const list = ref([])      // 表格数据
+const total = ref(0)      // 总条数（分页组件用）
+const tableRef = ref()    // 表格引用（批量删除拿勾选行用）
+const selected = ref([])  // 勾选中的社团 id
 
+// 新增/编辑弹窗：form.id 为空表示新增，有值表示修改
 const saveVisible = ref(false)
 const form = reactive({ id: null, name: '', intro: '' })
 
+// 成员弹窗：点"成员"按钮后查出来的社团和成员列表
 const membersVisible = ref(false)
 const current = ref(null)
 const members = ref([])
@@ -98,25 +103,30 @@ async function load() {
   total.value = data.data.total
 }
 
+/** 表格勾选变化：把勾选行的 id 记下来，批量删除用 */
 function onSelect(rows) {
   selected.value = rows.map((row) => row.id)
 }
 
+/** 翻页：改页码后重新查询 */
 function onPage(page) {
   query.pageNum = page
   load()
 }
 
+/** 打开新增弹窗：先清空表单 */
 function openAdd() {
   Object.assign(form, { id: null, name: '', intro: '' })
   saveVisible.value = true
 }
 
+/** 打开编辑弹窗：把当前行数据填进表单 */
 function openEdit(row) {
   Object.assign(form, { id: row.id, name: row.name, intro: row.intro })
   saveVisible.value = true
 }
 
+/** 保存：id 为空后端走新增，否则走修改 */
 async function save() {
   await request.post('/club/save', form)
   ElMessage.success('保存成功')

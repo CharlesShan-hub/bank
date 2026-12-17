@@ -4,7 +4,6 @@
     <el-header class="header">
       <span class="brand">校园社团管理系统</span>
       <div class="right">
-        <el-button link type="primary" @click="openJsp">JSP 欢迎页</el-button>
         <el-icon><User /></el-icon>
         <span>{{ user ? user.realName : '' }}（{{ roleName }}）</span>
         <el-button link @click="logout">退出</el-button>
@@ -43,11 +42,6 @@ const router = useRouter()
 const user = JSON.parse(localStorage.getItem('user') || 'null')
 const roleName = computed(() => (user && user.role === 'admin' ? '管理员' : '学生'))
 
-/** 打开后端经典 JSP 欢迎页（请求转发 + JSTL 演示） */
-function openJsp() {
-  window.open('/welcome')
-}
-
 /** 退出登录：调后端销毁 Session，清本地状态回登录页 */
 async function logout() {
   await request.post('/logout')
@@ -65,22 +59,28 @@ async function logout() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #fff;
-  border-bottom: 1px solid #e4e7ed;
+  background: linear-gradient(90deg, #1f6feb 0%, #409eff 100%);
+  color: #fff;
 }
 .brand {
   font-size: 18px;
   font-weight: bold;
-  color: #409eff;
+  color: #fff;
 }
 .right {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #606266;
+  color: #fff;
+}
+/* 顶栏上的用户图标和退出按钮改成白色 */
+.right :deep(.el-icon),
+.right :deep(.el-button) {
+  color: #fff;
 }
 .menu {
   height: 100%;
+  border-right: 1px solid #e4e7ed;
 }
 .el-main {
   background: #f2f5f9;

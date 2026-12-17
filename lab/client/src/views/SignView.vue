@@ -53,10 +53,10 @@ import request from '../api/request'
 const user = JSON.parse(localStorage.getItem('user') || 'null')
 const isAdmin = computed(() => user && user.role === 'admin')
 
-const activities = ref([])
-const activityId = ref(null)
-const signUsers = ref([])
-const myActivities = ref([])
+const activities = ref([])   // 管理员下拉框的活动列表
+const activityId = ref(null) // 当前选中的活动 id
+const signUsers = ref([])    // 查出来的报名用户列表
+const myActivities = ref([]) // 学生自己报名的活动列表
 
 /** 管理员：查询活动对应全部报名用户 */
 async function loadSignUsers() {

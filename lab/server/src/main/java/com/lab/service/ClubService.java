@@ -24,6 +24,7 @@ public class ClubService {
         try (SqlSession session = MyBatisUtils.openSession()) {
             ClubDao dao = session.getMapper(ClubDao.class);
             int total = dao.selectCount(name);
+            // 分页公式：第 1 页从第 0 条开始取，第 2 页从第 pageSize 条开始取……以此类推
             List<Club> list = dao.selectPage(name, (pageNum - 1) * pageSize, pageSize);
             Map<String, Object> result = new HashMap<>();
             result.put("total", total);

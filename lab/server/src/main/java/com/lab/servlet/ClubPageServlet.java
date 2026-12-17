@@ -22,6 +22,7 @@ public class ClubPageServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // 浏览器传来的参数都是字符串，数字参数要用 Integer.parseInt 转换
         String name = request.getParameter("name");
         int pageNum = Integer.parseInt(request.getParameter("pageNum"));
         int pageSize = Integer.parseInt(request.getParameter("pageSize"));

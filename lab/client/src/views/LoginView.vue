@@ -55,9 +55,10 @@ import { ElMessage } from 'element-plus'
 import request from '../api/request'
 
 const router = useRouter()
-const formRef = ref()
-const regRef = ref()
+const formRef = ref()  // 登录表单引用（点登录前用来校验）
+const regRef = ref()   // 注册表单引用（点注册前用来校验）
 
+// 登录表单数据 + 非空校验规则
 const form = reactive({ username: '', password: '' })
 const rules = {
   username: [{ required: true, message: '请输入账号', trigger: 'blur' }],
@@ -97,14 +98,23 @@ async function register() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eef1f6;
+  background: linear-gradient(135deg, #e0f0ff 0%, #e8f5e9 100%);
 }
 .box {
   width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(64, 128, 255, 0.15);
 }
 .title {
   font-size: 18px;
   font-weight: bold;
+  color: #409eff;
+}
+/* 卡片头部文字居中 */
+.box :deep(.el-card__header) {
+  text-align: center;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 .tips {
   color: #909399;

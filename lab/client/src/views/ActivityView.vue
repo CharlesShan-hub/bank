@@ -82,14 +82,18 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import request from '../api/request'
 
+// 登录信息：存在浏览器 localStorage 里，用来判断身份
 const user = JSON.parse(localStorage.getItem('user') || 'null')
+// 是否管理员：管理员能发布/编辑/上下架，学生只能报名
 const isAdmin = computed(() => user && user.role === 'admin')
 
-const clubs = ref([])
+const clubs = ref([])  // 社团下拉框数据
+// 查询条件：发起社团 + 标题关键字 + 分页
 const query = reactive({ clubId: null, title: '', pageNum: 1, pageSize: 8 })
-const list = ref([])
-const total = ref(0)
+const list = ref([])   // 表格数据
+const total = ref(0)   // 总条数（分页组件用）
 
+// 发布/编辑弹窗：form.id 为空表示发布，有值表示修改
 const saveVisible = ref(false)
 const form = reactive({ id: null, clubId: null, title: '', content: '', activityTime: '', location: '' })
 
@@ -106,23 +110,27 @@ async function load() {
   total.value = data.data.total
 }
 
+/** 翻页：改页码后重新查询 */
 function onPage(page) {
   query.pageNum = page
   load()
 }
 
+/** 打开发布弹窗：清空表单，社团下拉默认选第一个 */
 function openAdd() {
   Object.assign(form, { id: null, clubId: clubs.value.length ? clubs.value[0].id : null,
                         title: '', content: '', activityTime: '', location: '' })
   saveVisible.value = true
 }
 
+/** 打开编辑弹窗：把当前行数据填进表单 */
 function openEdit(row) {
   Object.assign(form, { id: row.id, clubId: row.clubId, title: row.title,
                         content: row.content, activityTime: row.activityTime, location: row.location })
   saveVisible.value = true
 }
 
+/** 保存：id 为空后端走发布，否则走修改 */
 async function save() {
   await request.post('/activity/save', form)
   ElMessage.success('保存成功')
